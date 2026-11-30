@@ -515,3 +515,23 @@ section { position: relative; padding: 110px 0; }
 @media (max-width: 760px) {
   .book-grid { grid-template-columns: 1fr; }
 }
+
+/* homepage books banner (sits above the hero, under the fixed header) */
+.promo-bar {
+  padding: 92px 0 26px;
+  text-align: center;
+  background: linear-gradient(180deg, var(--cream-deep) 0%, var(--cream) 100%);
+  border-bottom: 1px solid var(--coral-pale);
+}
+.promo-bar .promo-inner { display: flex; align-items: center; justify-content: center; gap: 12px 28px; flex-wrap: wrap; }
+.promo-bar .promo-copy { text-align: left; }
+.promo-bar .promo-title { font-family: var(--serif); font-size: clamp(1.25rem, 2.4vw, 1.7rem); font-weight: 600; color: var(--charcoal); line-height: 1.2; }
+.promo-bar .promo-sub { margin-top: 4px; color: var(--charcoal); opacity: 0.8; font-size: 0.98rem; }
+.promo-bar .promo-short { display: none; font-weight: 600; color: var(--ink); }
+.promo-bar + .hero { padding-top: 70px; }
+@media (max-width: 640px) {
+  .promo-bar { padding: 82px 0 16px; }
+  .promo-bar .promo-inner { display: none; }
+  .promo-bar .promo-short { display: inline-block; font-size: 0.84rem; }
+  .promo-bar + .hero { padding-top: 56px; }
+}

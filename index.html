@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/styles.css?v=202611081525" />
+<link rel="stylesheet" href="assets/styles.css?v=202611301410" />
 </head>
 <body>
 
@@ -40,6 +40,19 @@
     </div>
   </div>
 </header>
+
+<div class="promo-bar">
+  <div class="container">
+    <div class="promo-inner">
+      <div class="promo-copy">
+        <div class="promo-title">Can you find the killer? 🔎</div>
+        <div class="promo-sub">Murder mystery puzzle books you solve with a pencil. <em>The Blackwater Ledger</em> and <em>Cold Case: Christmas</em>.</div>
+      </div>
+      <a class="btn btn-primary btn-sm" href="#books">See the books &rarr;</a>
+    </div>
+    <a class="promo-short" href="#books">Murder mystery puzzle books &middot; Find the killer &rarr;</a>
+  </div>
+</div>
 
 <section class="hero">
   <div class="sky" data-stars="18" aria-hidden="true"></div>
@@ -233,7 +246,7 @@
   </div>
 </footer>
 
-<script src="assets/products.js?v=202611081525"></script>
+<script src="assets/products.js?v=202611301410"></script>
 <script>
   document.getElementById("year").textContent = new Date().getFullYear();
   const featured = PRODUCTS.filter(p => p.category === "Meal Planners");
@@ -242,6 +255,6 @@
   const xmas = xmasPicks.map(id => PRODUCTS.find(p => p.url.includes(id))).filter(Boolean);
   document.getElementById("xmas-grid").innerHTML = xmas.map(twProductCardHTML).join("");
 </script>
-<script src="assets/script.js?v=202611081525"></script>
+<script src="assets/script.js?v=202611301410"></script>
 </body>
 </html>
