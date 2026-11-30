@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/assets/styles.css?v=202611301410" />
+<link rel="stylesheet" href="/assets/styles.css?v=202611301418" />
 <style>
   .pub-hero h1 { max-width: 16ch; margin-left: auto; margin-right: auto; }
   .signup-card { max-width: 640px; margin: 0 auto; background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow); padding: 44px 36px; text-align: center; }
@@ -80,29 +80,34 @@
       <h2>Get the books</h2>
       <p>Both Find the Killer cases are out in paperback.</p>
     </div>
-    <div class="book-grid">
-      <article class="book-card reveal">
-        <span class="eyebrow">Book 1 of 2 &middot; Find the Killer Series</span>
-        <h3>The Blackwater Ledger</h3>
-        <p class="book-tag">Sixty-five years of guests. One killer in the book.</p>
-        <p>Eleanor Voss kept every guest in one ledger and every complaint in a shoebox under the desk. The book gives you the clues; you find the killer.</p>
-        <p class="book-meta">Paperback &middot; J.M. Ashcombe</p>
-        <div class="book-actions">
-          <a class="btn btn-primary" href="https://www.amazon.com/dp/B0HN4JFQQZ" target="_blank" rel="noopener">Buy on Amazon</a>
-          <a class="btn btn-outline" href="#casebook">Free Casebook extras</a>
-        </div>
-      </article>
-      <article class="book-card reveal">
-        <span class="eyebrow">Book 2 of 2 &middot; Find the Killer Series</span>
-        <h3>Cold Case: Christmas</h3>
-        <p class="book-tag">5,000 suspects. 80 clues. One killer who never left.</p>
-        <p>Five linked Christmas murders, five case files and fifty-seven years of names. A logic and elimination whodunit for adults: solve each case, then find the one killer connecting them all.</p>
-        <p class="book-meta">Paperback &middot; 192 pages &middot; J.M. Ashcombe</p>
-        <div class="book-actions">
-          <a class="btn btn-primary" href="https://www.amazon.com/dp/B0HQJVK4QD" target="_blank" rel="noopener">Buy on Amazon</a>
-          <a class="btn btn-outline" href="#casebook">Free Casebook extras</a>
-        </div>
-      </article>
+    <div class="books-showcase">
+      <figure class="books-photo reveal">
+        <img src="/assets/books/find-the-killer-books.jpg" alt="Paperback copies of The Blackwater Ledger and Cold Case: Christmas by J.M. Ashcombe" width="1100" height="1467" loading="lazy" />
+      </figure>
+      <div class="book-stack">
+        <article class="book-card reveal">
+          <span class="eyebrow">Book 1 of 2 &middot; Find the Killer Series</span>
+          <h3>The Blackwater Ledger</h3>
+          <p class="book-tag">8,000 suspects. 30 clues. One came back to kill.</p>
+          <p>Eleanor Voss kept every guest in one ledger and every complaint in a shoebox under the desk. The book gives you the clues; you find the killer.</p>
+          <p class="book-meta">Paperback &middot; J.M. Ashcombe</p>
+          <div class="book-actions">
+            <a class="btn btn-primary" href="https://www.amazon.com/dp/B0HN4JFQQZ" target="_blank" rel="noopener">Buy on Amazon</a>
+            <a class="btn btn-outline" href="#casebook">Free Casebook extras</a>
+          </div>
+        </article>
+        <article class="book-card reveal">
+          <span class="eyebrow">Book 2 of 2 &middot; Find the Killer Series</span>
+          <h3>Cold Case: Christmas</h3>
+          <p class="book-tag">5,000 suspects. 80 clues. One killer who never left.</p>
+          <p>Five linked Christmas murders, five case files and fifty-seven years of names. A logic and elimination whodunit for adults: solve each case, then find the one killer connecting them all.</p>
+          <p class="book-meta">Paperback &middot; 192 pages &middot; J.M. Ashcombe</p>
+          <div class="book-actions">
+            <a class="btn btn-primary" href="https://www.amazon.com/dp/B0HQJVK4QD" target="_blank" rel="noopener">Buy on Amazon</a>
+            <a class="btn btn-outline" href="#casebook">Free Casebook extras</a>
+          </div>
+        </article>
+      </div>
     </div>
   </div>
 </section>
@@ -265,6 +270,6 @@
   wireSignup("signup-form", "signup-msg", function () { return SIGNUP_ENDPOINT; }, "publishing-blackwater", "Welcome to the Casebook. We'll be in touch.");
   wireSignup("signup-form-cc", "signup-msg-cc", function () { return SIGNUP_ENDPOINT; }, "publishing-coldcase", "You're on the Cold Case file. We'll be in touch.");
 </script>
-<script src="/assets/script.js?v=202611301410"></script>
+<script src="/assets/script.js?v=202611301418"></script>
 </body>
 </html>
