@@ -32,6 +32,13 @@ const BOOKS = {
     gateHeading: 'The Winter Box is open beyond this point',
     portraitPattern: /^(cc-)?(myrtle|holly).*\.(png|jpe?g|webp)$/i,
   },
+  sublet: {
+    out: 'solve-sublet',
+    password: 'fredfig26',
+    pageTitle: 'The Sublet',
+    gateHeading: 'Case files beyond this point',
+    portraitPattern: /^lena.*\.(png|jpe?g|webp)$/i,
+  },
 };
 
 const MIME = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp' };

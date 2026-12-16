@@ -25,10 +25,11 @@ Static site for [threewishesgifts.com](https://threewishesgifts.com) — a mum-a
 | `assets/banners/` | 1920x600 banners for the word-search titles; the both-books banner links to `/publishing/#more-books`, the others go straight to Amazon |
 | `solve-blackwater/index.html` | Password-gated debrief for The Blackwater Ledger. **Generated** |
 | `solve-coldcase/index.html` | Password-gated debrief for Cold Case: Christmas. **Generated** |
-| `solve/index.html` | Old address, redirects to `/solve-blackwater` |
+| `solve-sublet/index.html` | Password-gated debrief for The Sublet (Book 3, not yet on sale). **Generated** |
+| `solve/index.html` | Public, spoiler-free signpost: lists each book and its email subject (BLACKWATER, COLDCASE, SUBLET) |
 | `tools/build-solve.js`, `tools/solve.template.html` | Builds the debrief pages with the content encrypted inside them |
 
-**Sign-ups:** one Google Sheet for the whole series. Set `SIGNUP_ENDPOINT` in `publishing/index.html` to the Apps Script web app URL (ends in `/exec`). Both forms (Blackwater at the top, Cold Case in the Book Two section) post to it, and the sheet's Source column records `publishing-blackwater` or `publishing-coldcase`. Until the endpoint is set, the forms tell visitors sign-ups open soon.
+**Sign-ups:** one Google Sheet for the whole series. Set `SIGNUP_ENDPOINT` in `publishing/index.html` to the Apps Script web app URL (ends in `/exec`). The forms (Blackwater at the top, The Sublet in the Book Three section, Cold Case in the Book Two section) post to it, and the sheet's Source column records `publishing-blackwater`, `publishing-coldcase` or `publishing-sublet`. Until the endpoint is set, the forms tell visitors sign-ups open soon.
 
 **Debriefs:** each book has a folder `private/<book>/` (gitignored, never deployed) holding `solve-content.html` (an HTML fragment) and the portrait (`.png`, `.jpg` or `.webp`, used where the fragment has `{{PORTRAIT}}`). Run `node tools/build-solve.js` (all books) or `node tools/build-solve.js coldcase`, then commit the generated `solve-*/index.html`. Passwords live in the `BOOKS` table at the top of `tools/build-solve.js`; they are not stored in the pages. To add a book, add an entry there, a `private/<book>/` folder and a row in the Google Sheet's Books tab.
 

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Sublet &mdash; Debrief</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+<meta name="theme-color" content="#fbf4e6" />
+<link rel="icon" type="image/jpeg" href="/assets/favicon-64.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/styles.css?v=202610011532" />
+<style>
+  .gate { max-width: 460px; margin: 0 auto; background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow); padding: 44px 36px; text-align: center; }
+  .gate h2 { font-size: 1.4rem; margin-bottom: 10px; }
+  .gate p { color: var(--charcoal); opacity: .8; }
+  .gate form { margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  .gate input { flex: 1 1 200px; padding: 15px 20px; border-radius: 999px; border: 1.5px solid var(--coral-pale); font: inherit; background: var(--cream-light); color: var(--charcoal); }
+  .gate input:focus { outline: none; border-color: var(--coral); }
+  .gate-msg { margin-top: 16px; min-height: 1.4em; color: var(--ink); font-weight: 500; }
+  #debrief { display: none; }
+  #debrief .story-copy { padding-bottom: 20px; }
+  #debrief h2 { font-size: clamp(2rem, 4vw, 2.8rem); margin: 6px 0 18px; }
+  #debrief h3 { font-size: 1.4rem; margin: 46px 0 14px; }
+  #debrief .story-inline-img { margin: 34px auto; }
+  #debrief .story-inline-img img { border-radius: var(--radius-lg); box-shadow: var(--shadow); max-width: min(420px, 100%); margin: 0 auto; }
+  #debrief .meta { font-size: .95rem; opacity: .75; }
+  #debrief .eyebrow { display: block; }
+  #debrief .spoiler-flag { margin-bottom: 14px; }
+  #debrief .spoiler-flag { display: inline-block; padding: 8px 18px; border-radius: 999px; background: var(--ink); color: var(--white); font-weight: 600; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; opacity: 1; margin-bottom: 26px; }
+  #debrief .letter { background: var(--white); border-left: 4px solid var(--coral); border-radius: var(--radius-md); box-shadow: var(--shadow-soft); margin: 18px 0; padding: 22px 28px; font-family: var(--serif); }
+  #debrief .letter p { font-size: 1rem; margin-bottom: 12px; }
+  #debrief .table-wrap { overflow-x: auto; margin: 18px 0 26px; }
+  #debrief .board { width: 100%; border-collapse: collapse; background: var(--white); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-soft); font-size: .98rem; }
+  #debrief .board th, #debrief .board td { padding: 9px 14px; text-align: right; }
+  #debrief .board th { background: var(--cream-deep); color: var(--ink); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; }
+  #debrief .board td:nth-child(odd), #debrief .board th:nth-child(odd) { text-align: left; }
+  #debrief .board.plain th, #debrief .board.plain td { text-align: left; }
+  #debrief .board tbody tr:nth-child(even) { background: var(--cream-light); }
+  #debrief a { color: var(--ink); text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="/"><img src="/assets/logo-512.jpg" alt="Three Wishes Gifts logo" />Three Wishes Gifts</a>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="sky" data-stars="12" aria-hidden="true"></div>
+  <div class="container" style="position:relative;z-index:2;">
+    <span class="eyebrow">The Sublet</span>
+    <h1>The Debrief</h1>
+  </div>
+</section>
+
+<section style="padding-top:60px;">
+  <div class="container">
+    <div class="gate" id="gate">
+      <h2>Case files beyond this point</h2>
+      <p>Enter the password from your confirmation email.</p>
+      <form id="gate-form" novalidate>
+        <input type="password" id="pw" placeholder="Password" autocomplete="off" autocapitalize="off" aria-label="Password" required />
+        <button class="btn btn-primary" type="submit">Unlock</button>
+      </form>
+      <div class="gate-msg" id="gate-msg" role="status" aria-live="polite"></div>
+    </div>
+    <div id="debrief"></div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>&copy; <span id="year"></span> Three Wishes Gifts. All rights reserved.</span>
+      <span>Made with ✨ in London</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Encrypted debrief (AES-GCM, key from PBKDF2-SHA256). Built by tools/build-solve.js.
+  var PAYLOAD = {"s":"iVvgOr3mWFs5/SEKHeG5/Q==","v":"DVMiZrSfSvAEC1wW","c":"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","i":250000};
+
+  function b64(s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); }
+
+  async function unlock(password) {
+    var km = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveKey"]);
+    var key = await crypto.subtle.deriveKey(
+      { name: "PBKDF2", salt: b64(PAYLOAD.s), iterations: PAYLOAD.i, hash: "SHA-256" },
+      km, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+    var pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(PAYLOAD.v) }, key, b64(PAYLOAD.c));
+    return new TextDecoder().decode(pt);
+  }
+
+  document.getElementById("gate-form").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var msg = document.getElementById("gate-msg");
+    var pw = document.getElementById("pw").value.trim().toLowerCase();
+    if (!pw) { msg.textContent = "Please enter the password."; return; }
+    msg.textContent = "Checking...";
+    try {
+      var html = await unlock(pw);
+      var out = document.getElementById("debrief");
+      out.innerHTML = '<div class="story-copy">' + html + "</div>";
+      document.getElementById("gate").style.display = "none";
+      out.style.display = "block";
+      window.scrollTo(0, 0);
+    } catch (err) {
+      msg.textContent = "That password isn't right. Check your confirmation email and try again.";
+    }
+  });
+</script>
+</body>
+</html>
