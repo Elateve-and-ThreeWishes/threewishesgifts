@@ -557,3 +557,22 @@ section { position: relative; padding: 110px 0; }
   .books-showcase { grid-template-columns: 1fr; gap: 28px; }
   .books-photo { max-width: 460px; margin: 0 auto; }
 }
+
+/* publishing banners (1920x600 images that link to the book pages) */
+.banner-link {
+  display: block;
+  max-width: 1100px;
+  margin: 0 auto 28px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.banner-link:hover { transform: translateY(-5px); box-shadow: 0 26px 50px -20px rgba(156, 122, 30, 0.5); }
+.banner-link img { width: 100%; height: auto; display: block; }
+.banner-fallback { display: none; }
+@media (max-width: 640px) {
+  .banner-link { display: none; }
+  .banner-fallback { display: block; text-align: center; background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-soft); padding: 28px 22px; margin-bottom: 22px; }
+  .banner-fallback p { color: var(--charcoal); opacity: 0.85; margin: 8px 0 18px; }
+}
