@@ -35,7 +35,7 @@
       "box-shadow:0 18px 40px -12px rgba(60,45,10,.35);font:15px/1.5 Outfit,system-ui,sans-serif;";
     var btn = "flex:1;min-width:130px;padding:11px 18px;border-radius:999px;font:600 15px Outfit,system-ui,sans-serif;cursor:pointer;border:1.5px solid #c79a3f;";
     box.innerHTML =
-      '<p style="margin:0 0 12px;">We use cookies to measure how our site is used (Google Analytics). Nothing is collected unless you accept.</p>' +
+      '<p style="margin:0 0 12px;">We use Google Analytics to measure how our site is used. Analytics cookies are only set if you accept.</p>' +
       '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
       '<button type="button" data-c="granted" style="' + btn + 'background:#c79a3f;color:#fff;">Accept</button>' +
       '<button type="button" data-c="denied" style="' + btn + 'background:transparent;color:#2b2a28;">Decline</button>' +
