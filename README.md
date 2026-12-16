@@ -23,7 +23,7 @@ Static site for [threewishesgifts.com](https://threewishesgifts.com) — a mum-a
 | --- | --- |
 | `publishing/index.html` | Public `/publishing`: "Get the books" Amazon buy cards, spoiler-free Casebook sign-up and a section per book (QR codes in the books point here) |
 | `assets/banners/` | 1920x600 banners for the word-search titles; the both-books banner links to `/publishing/#more-books`, the others go straight to Amazon |
-| `assets/consent.js` | Cookie banner + Google consent mode (analytics off until Accept; footer "Cookie settings" link). Loaded before the Google tag snippet (GTM-KQHH96FJ, property G-EGZWSMY0Y8 under hello@threewishesgifts.com) on every page |
+| `assets/consent.js` | Cookie banner + Google consent mode (analytics off until Accept; footer "Cookie settings" link). Loaded before the Google tag snippet (GTM-M97457RX, GA4 property G-XWJQ5S80TH, account "Three Wishes Gifts" 421157925 under hello@threewishesgifts.com) on every page |
 | `solve-blackwater/index.html` | Password-gated debrief for The Blackwater Ledger. **Generated** |
 | `solve-coldcase/index.html` | Password-gated debrief for Cold Case: Christmas. **Generated** |
 | `solve-sublet/index.html` | Password-gated debrief for The Sublet (Book 3, not yet on sale). **Generated** |
