@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/styles.css?v=202612171435" />
+<link rel="stylesheet" href="assets/styles.css?v=202612171452" />
 </head>
 <body>
 
@@ -150,8 +150,8 @@
 
         <div class="slide s-wellbeing">
           <div class="slide-art"><div class="pair">
-            <div class="tcover living"><small>Roxy Merriwether</small><b>The Joy of Living Well</b><i>✦</i></div>
-            <div class="tcover letgo"><small>Roxy Merriwether</small><b>Let It Go, Babe</b><i>☾</i></div>
+            <img class="photo-cover" src="assets/books/joy-of-living-well.jpg" alt="The Joy of Living Well by Roxy Merriwether: a 2027 planner and guided journal with a teal cover" width="864" height="1152" loading="lazy" />
+            <img class="photo-cover" src="assets/books/let-it-go-babe.jpg" alt="Let It Go, Babe by Roxy Merriwether: a guided journal with a pink and gold moon cover" width="864" height="1152" loading="lazy" />
           </div></div>
           <div>
             <span class="eyebrow">Wellbeing &amp; journals</span>
@@ -309,7 +309,7 @@
   </div>
 </footer>
 
-<script src="assets/products.js?v=202612171435"></script>
+<script src="assets/products.js?v=202612171452"></script>
 <script>
   document.getElementById("year").textContent = new Date().getFullYear();
   document.getElementById("all-count").textContent = PRODUCTS.length;
@@ -326,6 +326,6 @@
     .map(c => PRODUCTS.find(p => p.category === c)).filter(Boolean);
   document.getElementById("featured-grid").innerHTML = picks.map(twProductCardHTML).join("");
 </script>
-<script src="assets/script.js?v=202612171435"></script>
+<script src="assets/script.js?v=202612171452"></script>
 </body>
 </html>
