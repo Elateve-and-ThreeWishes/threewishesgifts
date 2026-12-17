@@ -1,10 +1,24 @@
 // Three Wishes Gifts — product catalog
-// Synced from https://www.etsy.com/shop/ThreeWishesGiftsShop — prices as shown on Etsy in USD (Etsy shows each buyer their own currency at checkout).
+// Synced from https://www.etsy.com/shop/ThreeWishesGiftsShop on 17 Dec 2026 (83 listings on Etsy; the 7 Halloween listings are deliberately left off). Prices are Etsy EUR x 1.1392, shown in USD (Etsy shows each buyer their own currency at checkout).
 // "was" is only set while a listing is on sale.
 
 const CURRENCY = "$";
 
 const PRODUCTS = [
+  {
+    title: "Naughty List Nice List Christmas Sweatshirt Hoodie T-Shirt, Funny Matching Holiday Shirt, Santa's List Xmas Gift for Her or Him",
+    category: "Xmas Shop",
+    price: 24.55, was: 28.88,
+    img: "assets/products/xmas-4628472718.jpg",
+    url: "https://www.etsy.com/listing/4628472718"
+  },
+  {
+    title: "Naughty List Nice List Christmas Sweatshirt Hoodie T-Shirt, Funny Matching Holiday Shirt, Santa's List Xmas Gift for Her or Him",
+    category: "Xmas Shop",
+    price: 23.38, was: 27.50,
+    img: "assets/products/xmas-4628464184.jpg",
+    url: "https://www.etsy.com/listing/4628464184"
+  },
   {
     title: "Personalised Matching Christmas Sweatshirt for Family, Friends & Clubs, Custom Group Xmas Crewneck, Book Club, Mahjong Gift",
     category: "Xmas Shop",
@@ -545,4 +559,27 @@ function twProductCardHTML(p) {
         <a class="btn btn-primary btn-sm" href="${p.url}" target="_blank" rel="noopener">Shop on Etsy</a>
       </div>
     </article>`;
+}
+
+
+// ---------- Store helpers (filters on the Online Store page) ----------
+// Display names for the Etsy sections (the data keeps the original category keys so old #links still work).
+const TW_CATEGORY_ORDER = ["Xmas Shop", "Budget Planners", "Study & School Planners", "Meal Planners", "Journals", "Lifestyle Guides", "Celebrations & Invites", "Business & Event Flyers"];
+const TW_CATEGORY_LABEL = { "Xmas Shop": "🎄 Christmas" };
+
+// Extra filters inside the Christmas section, worked out from each listing's title.
+const TW_XMAS_FILTERS = ["Ornaments", "Cards", "Sweatshirts", "Planners", "Personalised", "First Christmas", "Toile", "Tartan"];
+function twTags(p) {
+  if (p.category !== "Xmas Shop") return [];
+  const t = p.title.toLowerCase();
+  const tags = [];
+  if (/ornament|decoration/.test(t)) tags.push("Ornaments");
+  if (/\bcards\b/.test(t)) tags.push("Cards");
+  if (/sweatshirt|hoodie|t-shirt|crewneck/.test(t)) tags.push("Sweatshirts");
+  if (/planner/.test(t)) tags.push("Planners");
+  if (/personali[sz]ed|custom (name|initials)/.test(t)) tags.push("Personalised");
+  if (/first christmas|baby's first/.test(t)) tags.push("First Christmas");
+  if (/toile/.test(t)) tags.push("Toile");
+  if (/tartan/.test(t)) tags.push("Tartan");
+  return tags;
 }
